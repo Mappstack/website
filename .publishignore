@@ -1,6 +1,7 @@
-.dockerignore
+.publishignore
+Caddyfile
+Dockerfile
 .githooks
-.github
 .gitignore
 scripts
 assets/design/.check

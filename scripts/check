@@ -6,7 +6,6 @@ ROOT = REPO
 DESIGN = 'assets/design'
 NOT_PAGES = {'404.html'}
 SKIP_DIRS = {'.git', 'assets', 'node_modules'}
-SYNC_ACTOR = 'designsyi[bot]'
 SITE_FILES = re.compile(r'(?:assets/icons/bimi\.svg|favicon\.ico|robots\.txt|sitemap\.xml|llms\.txt|[0-9a-f]{32}\.txt)')
 READABLE = ('.html', '.css', '.webmanifest', '.js')
 REFERENCE = re.compile(r'[\w./-]+\.\w+')
@@ -133,27 +132,13 @@ def check_change(label, status_lines):
                 say(label, f'adds, removes or renames a page without {needed} in the same commit')
 
 
-def check_message(label, message, exempt=False):
+def check_message(label, message):
     if TRAILER.search(message):
         say(label, 'an attribution line, trailer or link: remove it')
-    if exempt:
-        return
     if not re.search(r'(?m)^Goal: \S', message):
         say(label, 'no line Goal: <the Goal or decision in company/strategy.md it serves>')
     if not re.search(r'(?m)^Signal: \S', message):
         say(label, 'no line Signal: <the demand behind it>')
-
-
-def check_commits(spec):
-    try:
-        commits = git('rev-list', '--no-merges', spec).split()
-    except subprocess.CalledProcessError as error:
-        say('CHECK_RANGE', f'cannot read {spec}: {error.stderr.strip()}')
-        return
-    for commit in commits:
-        label = f'commit {commit[:7]}'
-        check_change(label, git('show', '--format=', '--name-status', '-M', commit).splitlines())
-        check_message(label, git('show', '-s', '--format=%B', commit), os.environ.get('CHECK_ACTOR') == SYNC_ACTOR)
 
 
 def check_design():
@@ -260,7 +245,7 @@ def compare_with_design(design_dir):
 
 def ignore_patterns():
     patterns = []
-    for line in read('.dockerignore').splitlines():
+    for line in read('.publishignore').splitlines():
         line = line.strip()
         if line and not line.startswith('#'):
             negated = line.startswith('!')
@@ -295,13 +280,20 @@ def loaded_files(shipped):
     return loaded
 
 
-def check_published():
-    tracked = {p for p in git('ls-files').splitlines() if os.path.exists(os.path.join(ROOT, p))}
+def shipped_files():
     patterns = ignore_patterns()
-    shipped = {p for p in tracked if not is_ignored(p, patterns)}
+    shipped = set()
+    for directory, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d != '.git']
+        shipped |= {p for p in (os.path.relpath(os.path.join(directory, name), ROOT) for name in files) if not is_ignored(p, patterns)}
+    return shipped
+
+
+def check_published():
+    shipped = shipped_files()
     allowed = {p for p in shipped if p.endswith('.html') or SITE_FILES.fullmatch(p)} | loaded_files(shipped)
     for path in sorted(shipped - allowed):
-        say(path, 'published but not a page, a root site file or a file a page loads: add it to .dockerignore')
+        say(path, 'published but not a page, a root site file or a file a page loads: add it to .publishignore')
 
 
 def text_files():
@@ -340,8 +332,11 @@ def main(args):
         check_staged()
     else:
         check_tree()
-        if os.environ.get('CHECK_RANGE'):
-            check_commits(os.environ['CHECK_RANGE'])
+        if args[:1] == ['--publish'] and not problems:
+            for path in shipped_files():
+                target = os.path.join(args[1], path)
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.copy2(os.path.join(ROOT, path), target)
     for line in problems:
         print(line)
     return 1 if problems else 0
