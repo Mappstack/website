@@ -316,7 +316,7 @@ a.cell:active,button.cell:active,label.cell:active,.cell:has(.cell__link:active)
 .cell__meta--warn::before,.cell__meta--error::before{content:"";flex:none;width:var(--space-8);height:var(--space-8);border-radius:50%;}
 .cell__meta--warn::before{background:var(--color-warn);}
 .cell__meta--error::before{background:var(--color-error);}
-.cell__value{flex:0 1 auto;min-width:0;color:var(--color-text-secondary);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}.cell__value:has(> .badge:only-child){flex:none;}
+.cell__value{flex:0 1 auto;color:var(--color-text-secondary);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:break-word;}.cell__value:has(> .badge:only-child){flex:none;}
 .cell__value--strong{color:var(--color-text);}
 .cell__value--text{font-variant-numeric:normal;}
 .list--values .cell__body{flex:none;}
