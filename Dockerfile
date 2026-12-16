@@ -1,4 +1,4 @@
-FROM golang:1.27.1-trixie AS check
+FROM golang:1.27.5-trixie AS check
 RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
 WORKDIR /site
 COPY . .
