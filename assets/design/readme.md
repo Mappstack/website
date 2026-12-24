@@ -11,7 +11,7 @@ One system, five profiles. The system holds the brand and the elements every pro
 
 In this repo `styles.css` imports the token files, `components.css` and the product's `profile.css`; the copy a product receives holds all of them in that order in one file, so a page makes one request for its design, not ten. website serves the copy at `/assets/design/`.
 
-A product's own styles live only in its own CSS files, linked after the design's `styles.css`: its resets of the browser's defaults in `@layer reset { }`, and the rest wrapped whole in `@layer app { }`. The copy is layered around those layers: its page defaults and what places or sizes an element sit between `reset` and `app`, so a product lays out the design's elements as it needs, and how an element looks sits over `app`, so no product rule restyles one. A `style` attribute, a style set from script, an unlayered `<style>` and `!important` reach past the layers, so none sets a design element's look, and no product redefines a design token.
+A product's own styles live only in its own CSS files, linked after the design's `styles.css`: its resets of the browser's defaults in `@layer reset { }`, and the rest wrapped whole in `@layer app { }`. The copy is layered around those layers: its page defaults and what places or sizes an element sit between `reset` and `app`, so a product lays out the design's elements as it needs, and how an element looks sits over `app`, so no product rule restyles one. A `style` attribute, a style set from script, an unlayered `<style>` and `!important` reach past the layers, so none overrides how the design draws its elements, and no product redefines a design token.
 
 ## Principles
 
