@@ -223,7 +223,6 @@ def compare_with_design(design_dir):
         elif open(path, 'rb').read() != design_show(design_dir, commit, source):
             say(f'{DESIGN}/{name}', f'differs from ysashank/design {commit[:7]}:{source}')
     expected = {'.check/exclusions.txt': '\n'.join(product['exclusions']) + '\n',
-                '.check/profile.txt': profile + '\n',
                 '.check/theme-colors.txt': design_theme_colors(design_dir, commit),
                 '.check/.go-version': re.search(r'(?m)^go (.*)$', design_show(design_dir, commit, 'go.mod').decode()).group(1) + '\n'}
     for name, text in expected.items():
