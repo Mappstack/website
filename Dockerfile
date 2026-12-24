@@ -2,7 +2,7 @@ FROM golang:1.27.5-trixie AS check
 RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
 WORKDIR /site
 COPY . .
-RUN scripts/check --publish /public
+RUN script/check --publish /public
 
 FROM caddy:2.11.9
 COPY Caddyfile /etc/caddy/Caddyfile

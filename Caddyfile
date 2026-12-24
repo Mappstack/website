@@ -12,6 +12,19 @@
 	}
 }
 
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		X-XSS-Protection "1; mode=block"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+}
+
 :{$PORT:80} {
 	log {
 		format json
@@ -19,15 +32,21 @@
 
 	respond /health 200
 
-	header {
-		X-XSS-Protection "1; mode=block"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		Content-Security-Policy "default-src 'self'; img-src 'self' data: https: *; style-src 'self' 'unsafe-inline' https: *; script-src 'self' 'unsafe-inline' https: *; font-src 'self' data: https: *; connect-src 'self' https: *; media-src 'self' https: *; object-src 'none'; frame-src 'self' https: *;"
-		-Server
-	}
+	import security
 
-	root * /srv
+	header Cache-Control "no-cache"
+
+	@www host www.mappstack.com
+	redir @www https://mappstack.com{uri} 301
+
+	@index path_regexp index ^((?:/[A-Za-z0-9._~-]+)*/)index\.html$
+	redir @index {re.index.1} 301
+	@page path_regexp page ^((?:/[A-Za-z0-9._~-]+)+)\.html$
+	redir @page {re.page.1} 301
+	@slash path_regexp slash ^((?:/[A-Za-z0-9._~-]+)+)/$
+	redir @slash {re.slash.1} 301
+
+	root * {$SITE:/srv}
 
 	file_server {
 		hide .git
@@ -42,6 +61,7 @@
 	try_files {path} {path}.html {path}/index.html
 
 	handle_errors {
+		import security
 		rewrite * /{err.status_code}.html
 		file_server
 	}

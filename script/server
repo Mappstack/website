@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+site=$(mktemp -d)
+trap 'rm -rf "$site"' EXIT
+script/check --publish "$site"
+PORT=${PORT:-4000} SITE=$site go run "github.com/caddyserver/caddy/v2/cmd/caddy@v$(sed -n 's/^FROM caddy:\(.*\)$/\1/p' Dockerfile)" run --config Caddyfile --adapter caddyfile

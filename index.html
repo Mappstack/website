@@ -32,7 +32,7 @@
 <a class="skip-link" href="#main">Skip to Content</a>
 <header class="navbar">
   <div class="navbar__left">
-    <a class="wordmark wordmark--lg" href="#top" aria-label="Mappstack home">
+    <a class="wordmark wordmark--lg" href="/" aria-label="Mappstack home">
       <svg class="wordmark__mark" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="2" style="fill:var(--color-mark-blue)"/><circle cx="8" cy="2" r="2" style="fill:var(--color-mark-pink)"/><circle cx="2" cy="8" r="2" style="fill:var(--color-mark-green)"/><circle cx="8" cy="8" r="2" style="fill:var(--color-mark-yellow)"/></svg>
       <span class="wordmark__name">Mappstack</span>
     </a>
@@ -45,7 +45,7 @@
 
 <main id="main" class="wrap">
   <section class="hero">
-    <h1 class="display display--hero">Map the stack. <br>Then build on it.</h1>
+    <h1 class="display display--hero">Map the stack. <br>Then build on&nbsp;it.</h1>
     <p class="lead">AI made software fast. We make it clear.</p>
     <div class="actions">
       <a class="btn btn--primary" href="https://stackure.com/signup?account_id=3df5678e-9c26-4384-9c51-7ae628b7f46a" target="_blank">Start a Project</a>
@@ -55,7 +55,6 @@
   <figure class="figure">
     <div class="figure__bar" data-nosnippet>
       <div class="figure__id"><strong>Example · Auth Platform</strong></div>
-      <button class="btn zoom" type="button">Zoom In</button>
       <ul class="legend">
         <li><span class="chip"><span class="legend__swatch legend__swatch--neutral"></span>Person</span></li>
         <li><span class="chip"><span class="legend__swatch legend__swatch--purple"></span>Web</span></li>
@@ -65,31 +64,57 @@
       </ul>
     </div>
     <div class="figure__canvas" data-nosnippet>
-      <svg viewBox="0 0 1000 858" role="img" aria-label="Example system map of an auth platform. A partner admin uses the Admin Console, and a customer app signs its users in through the Auth API. The Admin Console calls the Auth API and reads and writes the PostgreSQL Platform Database. The Auth API runs stored procedures in that database and sends magic links through an email provider.">
+      <svg class="figure__map" viewBox="0 0 768 786" width="768" height="786" role="img" aria-label="Example system map of an auth platform. A partner admin uses the Admin Console, and a customer app signs its users in through the Auth API. The Admin Console calls the Auth API and reads and writes the PostgreSQL Platform Database. The Auth API runs stored procedures in that database and sends magic links through an email provider.">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="arrow" d="M0 1 L10 5 L0 9 z"/></marker></defs>
-        <rect class="boundary" x="60" y="196" width="880" height="450" rx="12"/>
-        <text class="bl" font-size="12" x="84" y="222">AUTH PLATFORM</text>
+        <rect class="boundary" x="8" y="164" width="752" height="462" rx="12"/>
+        <text class="bl" font-size="13" x="24" y="190">AUTH PLATFORM</text>
 
-        <path class="edge" d="M270 152 V276" marker-end="url(#arrow)"/><circle class="dot" cx="270" cy="152" r="4"/>
-        <path class="edge" d="M750 152 V276" marker-end="url(#arrow)"/><circle class="dot" cx="750" cy="152" r="4"/>
-        <path class="edge" d="M420 336 H600" marker-end="url(#arrow)"/><circle class="dot" cx="420" cy="336" r="4"/>
-        <path class="edge" d="M270 396 V486" marker-end="url(#arrow)"/><circle class="dot" cx="270" cy="396" r="4"/>
-        <path class="edge" d="M640 396 V546 H420" marker-end="url(#arrow)"/><circle class="dot" cx="640" cy="396" r="4"/>
-        <path class="edge" d="M800 396 V706" marker-end="url(#arrow)"/><circle class="dot" cx="800" cy="396" r="4"/>
+        <path class="edge" d="M164 120 V252" marker-end="url(#arrow)"/><circle class="dot" cx="164" cy="120" r="4"/>
+        <path class="edge" d="M604 120 V252" marker-end="url(#arrow)"/><circle class="dot" cx="604" cy="120" r="4"/>
+        <path class="edge" d="M304 312 H464" marker-end="url(#arrow)"/><circle class="dot" cx="304" cy="312" r="4"/>
+        <path class="edge" d="M164 372 V462" marker-end="url(#arrow)"/><circle class="dot" cx="164" cy="372" r="4"/>
+        <path class="edge" d="M504 372 V522 H304" marker-end="url(#arrow)"/><circle class="dot" cx="504" cy="372" r="4"/>
+        <path class="edge" d="M654 372 V666" marker-end="url(#arrow)"/><circle class="dot" cx="654" cy="372" r="4"/>
 
-        <text class="el" font-size="12" x="270" y="244">Manages partners using [HTTPS]</text>
-        <text class="el" font-size="12" x="750" y="244">Signs users in via SDK [HTTPS]</text>
-        <text class="el" font-size="12" x="510" y="336">Calls [JSON/HTTPS]</text>
-        <text class="el" font-size="12" x="270" y="441">Reads and writes [SQL]</text>
-        <text class="el" font-size="12" x="525" y="546">Runs procedures in [SQL]</text>
-        <text class="el" font-size="12" x="800" y="560">Sends magic links via [SMTP]</text>
+        <text class="el" font-size="13" x="164" y="212">Manages partners using [HTTPS]</text>
+        <text class="el" font-size="13" x="604" y="212">Signs users in via SDK [HTTPS]</text>
+        <text class="el" font-size="13" x="384" y="312">Calls [JSON/HTTPS]</text>
+        <text class="el" font-size="13" x="164" y="417">Reads and writes [SQL]</text>
+        <text class="el" font-size="13" x="404" y="522">Runs procedures in [SQL]</text>
+        <text class="el" font-size="13" x="654" y="500">Sends magic links via [SMTP]</text>
 
-        <g class="node node--neutral" transform="translate(120 32)"><rect width="300" height="120" rx="12"/><text class="t" font-size="11" x="16" y="30">PERSON</text> <text class="n" font-size="20" x="16" y="58">Partner Admin</text> <text font-size="15" x="16" y="84">Manages users, roles and access</text></g>
-        <g class="node node--neutral" transform="translate(600 32)"><rect width="300" height="120" rx="12"/><text class="t" font-size="11" x="16" y="30">EXTERNAL</text> <text class="n" font-size="20" x="16" y="58">Customer App</text> <text font-size="15" x="16" y="84">B2B app that signs its users in</text></g>
-        <g class="node node--purple" transform="translate(120 276)"><rect width="300" height="120" rx="12"/><text class="t" font-size="11" x="16" y="30">WEB</text> <text class="n" font-size="20" x="16" y="58">Admin Console</text> <text font-size="15" x="16" y="84"><tspan x="16">Go, server-rendered HTML for</tspan> <tspan x="16" dy="19">partner onboarding</tspan></text></g>
-        <g class="node node--blue" transform="translate(600 276)"><rect width="300" height="120" rx="12"/><text class="t" font-size="11" x="16" y="30">SERVICE</text> <text class="n" font-size="20" x="16" y="58">Auth API</text> <text font-size="15" x="16" y="84"><tspan x="16">Go service for magic links,</tspan> <tspan x="16" dy="19">sessions and permissions</tspan></text></g>
-        <g class="node node--teal" transform="translate(120 486)"><rect width="300" height="120" rx="12"/><text class="t" font-size="11" x="16" y="30">DATABASE</text> <text class="n" font-size="20" x="16" y="58">Platform Database</text> <text font-size="15" x="16" y="84"><tspan x="16">PostgreSQL, stored procedures</tspan> <tspan x="16" dy="19">and an append-only audit log</tspan></text></g>
-        <g class="node node--neutral" transform="translate(600 706)"><rect width="300" height="120" rx="12"/><text class="t" font-size="11" x="16" y="30">EXTERNAL</text> <text class="n" font-size="20" x="16" y="58">Email Provider</text> <text font-size="15" x="16" y="84">Delivers magic-link emails</text></g>
+        <g class="node node--neutral" transform="translate(24 0)"><rect width="280" height="120" rx="12"/><text class="t" font-size="13" x="16" y="28">PERSON</text> <text class="n" font-size="17" x="16" y="52">Partner Admin</text> <text font-size="15" x="16" y="76">Manages users, roles and access</text></g>
+        <g class="node node--neutral" transform="translate(464 0)"><rect width="280" height="120" rx="12"/><text class="t" font-size="13" x="16" y="28">EXTERNAL</text> <text class="n" font-size="17" x="16" y="52">Customer App</text> <text font-size="15" x="16" y="76">B2B app that signs its users in</text></g>
+        <g class="node node--purple" transform="translate(24 252)"><rect width="280" height="120" rx="12"/><text class="t" font-size="13" x="16" y="28">WEB</text> <text class="n" font-size="17" x="16" y="52">Admin Console</text> <text font-size="15" x="16" y="76"><tspan x="16" dy="0">Go, server-rendered HTML for</tspan> <tspan x="16" dy="20">partner onboarding</tspan></text></g>
+        <g class="node node--blue" transform="translate(464 252)"><rect width="280" height="120" rx="12"/><text class="t" font-size="13" x="16" y="28">SERVICE</text> <text class="n" font-size="17" x="16" y="52">Auth API</text> <text font-size="15" x="16" y="76"><tspan x="16" dy="0">Go service for magic links,</tspan> <tspan x="16" dy="20">sessions and permissions</tspan></text></g>
+        <g class="node node--teal" transform="translate(24 462)"><rect width="280" height="120" rx="12"/><text class="t" font-size="13" x="16" y="28">DATABASE</text> <text class="n" font-size="17" x="16" y="52">Platform Database</text> <text font-size="15" x="16" y="76"><tspan x="16" dy="0">PostgreSQL, stored procedures</tspan> <tspan x="16" dy="20">and an append-only audit log</tspan></text></g>
+        <g class="node node--neutral" transform="translate(464 666)"><rect width="280" height="120" rx="12"/><text class="t" font-size="13" x="16" y="28">EXTERNAL</text> <text class="n" font-size="17" x="16" y="52">Email Provider</text> <text font-size="15" x="16" y="76">Delivers magic-link emails</text></g>
+      </svg>
+      <svg class="figure__map figure__map--phone" viewBox="0 0 270 1112" width="270" height="1112" role="img" aria-label="Example system map of an auth platform. A partner admin uses the Admin Console, and a customer app signs its users in through the Auth API. The Admin Console calls the Auth API and reads and writes the PostgreSQL Platform Database. The Auth API runs stored procedures in that database and sends magic links through an email provider.">
+        <defs><marker id="arrow-phone" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="arrow" d="M0 1 L10 5 L0 9 z"/></marker></defs>
+        <rect class="boundary" x="1" y="344" width="268" height="610" rx="12"/>
+        <text class="bl" font-size="13" x="48" y="370">AUTH PLATFORM</text>
+
+        <path class="edge" d="M38 112 V388" marker-end="url(#arrow-phone)"/><circle class="dot" cx="38" cy="112" r="4"/>
+        <path class="edge" d="M232 276 V610" marker-end="url(#arrow-phone)"/><circle class="dot" cx="232" cy="276" r="4"/>
+        <path class="edge" d="M145 520 V610" marker-end="url(#arrow-phone)"/><circle class="dot" cx="145" cy="520" r="4"/>
+        <path class="edge" d="M38 520 V798" marker-end="url(#arrow-phone)"/><circle class="dot" cx="38" cy="520" r="4"/>
+        <path class="edge" d="M135 742 V798" marker-end="url(#arrow-phone)"/><circle class="dot" cx="135" cy="742" r="4"/>
+        <path class="edge" d="M232 742 V1000" marker-end="url(#arrow-phone)"/><circle class="dot" cx="232" cy="742" r="4"/>
+
+        <text class="el el--start" font-size="13" x="48" y="138">Manages partners using [HTTPS]</text>
+        <text class="el el--end" font-size="13" x="222" y="300"><tspan x="222">Signs users in</tspan> <tspan x="222" dy="18">via SDK [HTTPS]</tspan></text>
+        <text class="el el--start" font-size="13" x="48" y="538"><tspan x="48">Reads and</tspan> <tspan x="48" dy="18">writes [SQL]</tspan></text>
+        <text class="el" font-size="13" x="145" y="584">Calls [JSON/HTTPS]</text>
+        <text class="el" font-size="13" x="135" y="770">Runs procedures in [SQL]</text>
+        <text class="el el--end" font-size="13" x="222" y="978">Sends magic links via [SMTP]</text>
+
+        <g class="node node--neutral" transform="translate(12 0)"><rect width="194" height="112" rx="12"/><text class="t" font-size="13" x="14" y="28">PERSON</text> <text class="n" font-size="17" x="14" y="52">Partner Admin</text> <text font-size="15" x="14" y="76"><tspan x="14" dy="0">Manages users, roles</tspan> <tspan x="14" dy="20">and access</tspan></text></g>
+        <g class="node node--neutral" transform="translate(64 164)"><rect width="194" height="112" rx="12"/><text class="t" font-size="13" x="14" y="28">EXTERNAL</text> <text class="n" font-size="17" x="14" y="52">Customer App</text> <text font-size="15" x="14" y="76"><tspan x="14" dy="0">B2B app that signs</tspan> <tspan x="14" dy="20">its users in</tspan></text></g>
+        <g class="node node--purple" transform="translate(12 388)"><rect width="194" height="132" rx="12"/><text class="t" font-size="13" x="14" y="28">WEB</text> <text class="n" font-size="17" x="14" y="52">Admin Console</text> <text font-size="15" x="14" y="76"><tspan x="14" dy="0">Go, server-rendered</tspan> <tspan x="14" dy="20">HTML for partner</tspan> <tspan x="14" dy="20">onboarding</tspan></text></g>
+        <g class="node node--blue" transform="translate(64 610)"><rect width="194" height="132" rx="12"/><text class="t" font-size="13" x="14" y="28">SERVICE</text> <text class="n" font-size="17" x="14" y="52">Auth API</text> <text font-size="15" x="14" y="76"><tspan x="14" dy="0">Go service for magic</tspan> <tspan x="14" dy="20">links, sessions and</tspan> <tspan x="14" dy="20">permissions</tspan></text></g>
+        <g class="node node--teal" transform="translate(12 798)"><rect width="194" height="132" rx="12"/><text class="t" font-size="13" x="14" y="28">DATABASE</text> <text class="n" font-size="17" x="14" y="52">Platform Database</text> <text font-size="15" x="14" y="76"><tspan x="14" dy="0">PostgreSQL, stored</tspan> <tspan x="14" dy="20">procedures and an</tspan> <tspan x="14" dy="20">append-only audit log</tspan></text></g>
+        <g class="node node--neutral" transform="translate(64 1000)"><rect width="194" height="112" rx="12"/><text class="t" font-size="13" x="14" y="28">EXTERNAL</text> <text class="n" font-size="17" x="14" y="52">Email Provider</text> <text font-size="15" x="14" y="76"><tspan x="14" dy="0">Delivers magic-link</tspan> <tspan x="14" dy="20">emails</tspan></text></g>
       </svg>
     </div>
   </figure>
@@ -143,6 +168,5 @@
   </div>
 </footer>
 <script src="assets/design/behaviors.js"></script>
-<script src="assets/js/figure.js"></script>
 </body>
 </html>

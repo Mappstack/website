@@ -3,7 +3,7 @@ Caddyfile
 Dockerfile
 .githooks
 .gitignore
-scripts
+script
 assets/design/.check
 assets/design/checksums.txt
 assets/design/commit.txt

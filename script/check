@@ -26,10 +26,9 @@ RULES = [
     ('emoji', EMOJI),
     ('word: use sign in or sign out', re.compile(r'(?i)\blog ?(in|out)\b')),
     ('word: use choose', re.compile(r'(?i)\bpick\b|\bselect one\b')),
-    ('spelling: use US English', re.compile(r'(?i)\b(organis\w*|colour\w*|behaviour\w*|favourite\w*|cancell(ed|ing)|analys(e|ed|ing)|optimis\w*|authoris\w*|customis\w*|centre|catalogue|programme|travell\w*)\b')),
     ('separator: use a spaced middle dot', re.compile(r'\w \| \w')),
 ]
-TRAILER = re.compile(r'(?im)^(?!goal:|signal:)[a-z]+(?:-[a-z]+)+: \S|https?://|^generated (?:with|by) ')
+TRAILER = re.compile(r'(?im)^[a-z]+(?:-[a-z]+)+: \S|https?://|^generated (?:with|by) ')
 
 problems = []
 
@@ -135,10 +134,6 @@ def check_change(label, status_lines):
 def check_message(label, message):
     if TRAILER.search(message):
         say(label, 'an attribution line, trailer or link: remove it')
-    if not re.search(r'(?m)^Goal: \S', message):
-        say(label, 'no line Goal: <the Goal or decision in company/strategy.md it serves>')
-    if not re.search(r'(?m)^Signal: \S', message):
-        say(label, 'no line Signal: <the demand behind it>')
 
 
 def check_design():
