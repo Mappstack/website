@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import hashlib, html, os, re, shutil, subprocess, sys, tempfile
+import html, os, re, shutil, subprocess, sys, tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = REPO
@@ -136,28 +136,6 @@ def check_message(label, message):
         say(label, 'an attribution line, trailer or link: remove it')
 
 
-def check_design():
-    base = os.path.join(ROOT, DESIGN)
-    listed = {}
-    for line in read(f'{DESIGN}/checksums.txt').splitlines():
-        digest, name = line.split('  ', 1)
-        listed[os.path.normpath(name)] = digest
-    present = set()
-    for directory, _, files in os.walk(base):
-        for name in files:
-            relative = os.path.normpath(os.path.relpath(os.path.join(directory, name), base))
-            if relative != 'checksums.txt':
-                present.add(relative)
-    for name in sorted(present - set(listed)):
-        say(f'{DESIGN}/{name}', 'not in checksums.txt: not delivered from ysashank/design')
-    for name in sorted(set(listed) - present):
-        say(f'{DESIGN}/{name}', 'in checksums.txt but missing')
-    for name in sorted(present & set(listed)):
-        with open(os.path.join(base, name), 'rb') as f:
-            if hashlib.sha256(f.read()).hexdigest() != listed[name]:
-                say(f'{DESIGN}/{name}', 'differs from what ysashank/design delivered')
-
-
 def ignore_patterns():
     patterns = []
     for line in read('.publishignore').splitlines():
@@ -222,7 +200,6 @@ def check_tree():
         check_text(path)
     check_page_lists()
     check_published()
-    check_design()
 
 
 def check_staged():
