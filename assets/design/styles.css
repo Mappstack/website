@@ -587,7 +587,9 @@ mark{background:transparent;color:inherit;font-weight:var(--weight-semibold);}
 textarea.input{height:auto;max-height:none;min-height:calc(var(--size-control) * 3);padding:var(--space-8) var(--space-12);line-height:var(--leading-body);resize:vertical;}
 .input--inset{height:auto;max-height:none;min-height:var(--size-control-sm);padding:0 var(--space-8);margin:0 calc(var(--space-8) * -1);width:calc(100% + var(--space-16));background:transparent;font-size:inherit;}
 .input--code{font-family:var(--font-mono);font-size:var(--text-17);}
-textarea.input--code{line-height:var(--leading-code);white-space:pre;overflow:auto;overflow-wrap:normal;}
+textarea.input--code{line-height:var(--leading-code);white-space:pre;overflow:auto;overflow-wrap:normal;tab-size:2;}
+textarea.input--code.input--wrap{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;}
+textarea.input--pane{resize:none;}
 .input--prominent{height:var(--size-control);min-height:var(--size-control);max-height:var(--size-control);padding:0 var(--space-16);border:var(--size-hairline) solid var(--color-border-strong);border-radius:var(--radius-12);background:var(--color-surface);}
 .input:disabled{opacity:var(--opacity-disabled);cursor:not-allowed;}
 .input:read-only{color:var(--color-text-secondary);}
@@ -1209,6 +1211,7 @@ html{scroll-padding-top:calc(var(--size-bar) + var(--space-16));}
 .auth__code{font-size:var(--text-20);font-variant-numeric:tabular-nums;letter-spacing:var(--space-8);text-align:center;}
 .display{margin:0;font-size:var(--text-40);font-weight:var(--weight-semibold);line-height:var(--leading-tight);letter-spacing:var(--tracking-40);text-wrap:balance;}
 .display--hero{font-size:var(--text-56);letter-spacing:var(--tracking-56);}
+@media (max-width:899px){.display--hero{font-size:var(--text-40);letter-spacing:var(--tracking-40);}}
 @media (max-width:720px){.page{padding:var(--space-16);}.faces{margin-inline:calc(var(--space-16) * -1);padding-inline:var(--space-16);}.wrap{padding-inline:var(--space-16);}}
 
 .site{display:flex;flex-direction:column;min-height:100dvh;}
