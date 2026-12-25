@@ -700,6 +700,11 @@
         if (from) glide(control, from, event.target.closest(".segmented__opt"));
     });
 
+    document.addEventListener("focusin", function (event) {
+        const option = event.target.closest && event.target.closest(".segmented--scroll .segmented__opt");
+        if (option && event.target.matches(":focus-visible")) option.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+
     function readCopyText(target) {
         if ("value" in target.dataset) return target.dataset.value;
         if (target.matches("input, textarea, select")) return target.value;

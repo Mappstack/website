@@ -17,7 +17,7 @@ A product's own styles live only in its own CSS files, linked after the design's
 
 1. Every text pair passes WCAG AA in light and dark: 4.5:1 body, 3:1 for 18.66px bold or 24px and up.
 2. Focus rings and any edge that alone marks a control pass 3:1. Focus is an outline, so it survives forced colors.
-3. One focus recipe: outline 3px `--color-focus`, offset 2px, inset 3px inside lists. A text field inset in a list row shows its caret and no ring.
+3. One focus recipe: outline 3px `--color-focus`, offset 2px, inset 3px inside lists and a scrolling segmented control. A text field inset in a list row shows its caret and no ring.
 4. Closed sets. A value that is not a token does not exist, except colors carried by diagram data and the sizes of a product's own elements.
 5. One name, one meaning in every product.
 6. Every color token has a light and a dark value.
@@ -58,7 +58,7 @@ Classes follow BEM: `.block`, `.block__part`, `.block--variant`, `.is-state`. Ev
 - **Search** `.search` > `svg.icon.search__icon` + `input.input`, then an optional `.search__count` on the trailing edge ("3 of 12 people"). `label.date-filter` > text + `input[type="date"]` is a filled date control.
 - **Select** `.select` > `select.select__input` + `svg.icon.icon--sm.select__caret`. `.select--inset` in list rows.
 - **Checkbox** `input.checkbox` + `span.checkbox__mark`. **Radio** `input.radio` + `span.radio__mark`.
-- **Segmented** `.segmented` (44, one size) > `.segmented__opt[aria-selected="true"]` or `[aria-current="page"]`. `--scroll` keeps each option's width and scrolls the row; `--fill` fills the row on phones. An option can hold a radio: it shows selected while checked. A segmented `[role="tablist"]` or radio group slides its selected capsule to the new option; a `[role="tabpanel"]` rises in. In a form or dialog it fills the width.
+- **Segmented** `.segmented` (44, one size) > `.segmented__opt[aria-selected="true"]` or `[aria-current="page"]`: a raised capsule edged in `--color-text-secondary`, so it passes 3:1 on its track in every theme. `--scroll` keeps each option's width and scrolls the row, and a focused option scrolls wholly into view; `--fill` fills the row on phones. An option can hold a radio: it shows selected while checked. A segmented `[role="tablist"]` or radio group slides its selected capsule to the new option; a `[role="tabpanel"]` rises in. In a form or dialog it fills the width.
 - **Switch** `input.switch[type="checkbox"][switch]` for every on and off setting: Safari draws the system switch and plays its tick; other browsers draw the same shape.
 - **Key cap** `kbd.kbd`, one per key, in the ? shortcuts list. Controls never show their shortcut, as in Apple's apps.
 - **Badge** `.badge` (`--md`): a tag is a quiet capsule (`.badge`, `--tint` for emphasis) that wraps to more lines inside its container, never wider than it; a status is a dot before plain text (`--neutral`, `--success`, `--warn`, `--error`); a count of things waiting is `--count`, solid red with the number, in the sidebar and tab bar. `.status-dot` (`--alert`, `--unread`, `--off`) is a dot beside a row or nav item.
