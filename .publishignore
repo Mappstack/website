@@ -4,7 +4,6 @@ Dockerfile
 .githooks
 .gitignore
 script
-assets/design/checksums.txt
 assets/design/commit.txt
 assets/design/readme.md
 assets/design/tokens
