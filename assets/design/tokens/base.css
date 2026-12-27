@@ -39,10 +39,6 @@
   --base-purple-accessible:#b02fc2;
   --base-purple-accessible-dark:#ea8dff;
   --base-violet:#7d3fa8;
-  --base-pink:#ff2d55;
-  --base-pink-dark:#ff375f;
-  --base-pink-accessible:#e7124d;
-  --base-pink-accessible-dark:#ff8ac4;
   --base-red:#ff383c;
   --base-red-dark:#ff4245;
   --base-red-accessible:#e9152d;
@@ -78,6 +74,7 @@
   --base-mark-green:#00ab8e;
   --base-mark-yellow:#feae00;
   --base-mark-pink:#ff45a8;
+  --base-mark-violet:#7d5cff;
   --base-mark-olive:#56722c;
   --base-mark-olive-dark:#a3c46b;
 

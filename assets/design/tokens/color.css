@@ -45,6 +45,7 @@
   --color-mark-green:var(--base-mark-green);
   --color-mark-yellow:var(--base-mark-yellow);
   --color-mark-pink:var(--base-mark-pink);
+  --color-mark-violet:var(--base-mark-violet);
   --color-mark-olive:var(--base-mark-olive);
 
   --color-ring-1-start:var(--base-ring-1-start);
@@ -53,6 +54,8 @@
   --color-ring-2-end:var(--base-ring-2-end);
   --color-ring-3-start:var(--base-ring-3-start);
   --color-ring-3-end:var(--base-ring-3-end);
+
+  --gradient-ai:linear-gradient(135deg,var(--color-ring-1-start),var(--color-ring-1-end),var(--color-ring-2-start));
 
   --color-canvas-dot:rgba(0,0,0,0.04);
 
@@ -66,8 +69,6 @@
   --color-diagram-violet-text:var(--base-white);
   --color-diagram-graphite:var(--base-gray-700);
   --color-diagram-graphite-text:var(--base-white);
-  --color-diagram-pink:var(--base-pink);
-  --color-diagram-pink-text:var(--base-ink);
   --color-diagram-red:var(--base-red);
   --color-diagram-red-text:var(--base-ink);
   --color-diagram-orange:var(--base-orange);
@@ -149,7 +150,6 @@
     --color-diagram-blue:var(--base-blue-dark);
     --color-diagram-indigo:var(--base-indigo-dark);
     --color-diagram-purple:var(--base-purple-dark);
-    --color-diagram-pink:var(--base-pink-dark);
     --color-diagram-red:var(--base-red-dark);
     --color-diagram-orange:var(--base-orange-dark);
     --color-diagram-yellow:var(--base-yellow-dark);
@@ -184,8 +184,6 @@
     --color-diagram-indigo-text:var(--base-white);
     --color-diagram-purple:var(--base-purple-accessible);
     --color-diagram-purple-text:var(--base-white);
-    --color-diagram-pink:var(--base-pink-accessible);
-    --color-diagram-pink-text:var(--base-white);
     --color-diagram-red:var(--base-red-accessible);
     --color-diagram-red-text:var(--base-white);
     --color-diagram-orange:var(--base-orange-accessible);
@@ -220,8 +218,6 @@
     --color-diagram-indigo-text:var(--base-ink);
     --color-diagram-purple:var(--base-purple-accessible-dark);
     --color-diagram-purple-text:var(--base-ink);
-    --color-diagram-pink:var(--base-pink-accessible-dark);
-    --color-diagram-pink-text:var(--base-ink);
     --color-diagram-red:var(--base-red-accessible-dark);
     --color-diagram-red-text:var(--base-ink);
     --color-diagram-orange:var(--base-orange-accessible-dark);
