@@ -8,7 +8,7 @@ Mappstack is an Australian software services company. Clients hire it for whole 
 
 - [Home](https://mappstack.com/): what Mappstack does and how a project runs: Map, Build, Evolve.
 - [FAQ](https://mappstack.com/faq): services, who it's for, engagements, pricing, stacks and industries, how AI is used and checked and how to start.
-- [Start a Project](https://eu.stackure.com/signup?account_id=3df5678e-9c26-4384-9c51-7ae628b7f46a): apply for a project. Enter an email to get a 1-hour link to a short application form. Every application is read and answered by email.
+- [Start a Project](https://eu.stackure.com/signup?account_id=3df5678e-9c26-4384-9c51-7ae628b7f46a): apply for a project. Enter an email to get a 24-hour link to a short application form. Every application is read and answered by email.
 
 ## Optional
 
