@@ -2,6 +2,8 @@
   --base-white:#ffffff;
   --base-black:#000000;
   --base-ink:#1d1d1f;
+  --base-paper:#fbfaf8;
+  --base-paper-dark:#0b0b0c;
   --base-gray-100:#f5f5f7;
   --base-gray-150:#ebebf0;
   --base-gray-200:#e8e8ed;
@@ -77,6 +79,7 @@
   --base-mark-violet:#7d5cff;
   --base-mark-olive:#56722c;
   --base-mark-olive-dark:#a3c46b;
+  --base-mark-orange:#fa7800;
 
   --base-ring-1-start:#6d28d9;
   --base-ring-1-end:#2563eb;

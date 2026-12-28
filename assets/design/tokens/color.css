@@ -11,6 +11,7 @@
 
   --color-background:var(--base-white);
   --color-background-grouped:var(--base-gray-100);
+  --color-background-paper:var(--base-paper);
   --color-surface:var(--base-white);
   --color-surface-raised:var(--base-white);
   --color-surface-sunken:var(--base-gray-100);
@@ -47,6 +48,7 @@
   --color-mark-pink:var(--base-mark-pink);
   --color-mark-violet:var(--base-mark-violet);
   --color-mark-olive:var(--base-mark-olive);
+  --color-mark-orange:var(--base-mark-orange);
 
   --color-ring-1-start:var(--base-ring-1-start);
   --color-ring-1-end:var(--base-ring-1-end);
@@ -107,6 +109,7 @@
 
     --color-background:var(--base-black);
     --color-background-grouped:var(--base-black);
+    --color-background-paper:var(--base-paper-dark);
     --color-surface:var(--base-gray-950);
     --color-surface-raised:var(--base-gray-925);
     --color-surface-sunken:var(--base-gray-950);
