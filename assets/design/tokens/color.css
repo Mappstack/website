@@ -12,6 +12,8 @@
   --color-background:var(--base-white);
   --color-background-grouped:var(--base-gray-100);
   --color-background-paper:var(--base-paper);
+  --color-background-morning:var(--base-morning);
+  --color-background-evening:var(--base-evening);
   --color-surface:var(--base-white);
   --color-surface-raised:var(--base-white);
   --color-surface-sunken:var(--base-gray-100);
@@ -110,6 +112,8 @@
     --color-background:var(--base-black);
     --color-background-grouped:var(--base-black);
     --color-background-paper:var(--base-paper-dark);
+    --color-background-morning:var(--base-morning-dark);
+    --color-background-evening:var(--base-evening-dark);
     --color-surface:var(--base-gray-950);
     --color-surface-raised:var(--base-gray-925);
     --color-surface-sunken:var(--base-gray-950);

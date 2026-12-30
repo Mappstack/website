@@ -374,6 +374,7 @@
     });
 
     let menuInvoker = null;
+    let menuOpenedByKeyboard = false;
 
     function menuItems(menu) {
         return Array.from(menu.querySelectorAll(".menu-item")).filter(function (item) {
@@ -400,6 +401,7 @@
         const menu = event.target;
         if (!menu.matches(".menu[popover]") || menu.matches(".menu--listbox")) return;
         if (event.newState === "open") {
+            menuOpenedByKeyboard = byKeyboard;
             const invoker = event.source || menuInvoker;
             if (invoker && !("pointer" in menu.dataset)) anchor(menu, invoker);
         } else if ("pointer" in menu.dataset) {
@@ -410,7 +412,7 @@
 
     document.addEventListener("toggle", function (event) {
         const menu = event.target;
-        if (!menu.matches(".menu[popover]") || menu.matches(".menu--listbox") || event.newState !== "open" || !byKeyboard) return;
+        if (!menu.matches(".menu[popover]") || menu.matches(".menu--listbox") || event.newState !== "open" || !menuOpenedByKeyboard || menu.contains(document.activeElement)) return;
         const items = menuItems(menu);
         const current = items.find(function (item) { return item.matches("[aria-checked=true], [aria-current], [aria-selected=true]"); });
         if (current || items[0]) (current || items[0]).focus();
